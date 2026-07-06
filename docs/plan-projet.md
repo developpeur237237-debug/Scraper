@@ -2,6 +2,9 @@
 
 > Document de planification. À lire avec `cahier-des-charges.md`.
 
+> **Décisions actées** : moteur **générique et configurable** · sites **statiques + dynamiques**
+> (support headless requis) · **dashboard web minimal inclus** (Phase 5 non optionnelle).
+
 ---
 
 ## 1. Vue d'ensemble
@@ -15,7 +18,7 @@ Phase 1  Socle technique      ████
 Phase 2  Moteur de scraping   ██████
 Phase 3  API & exports        ██████
 Phase 4  Planification & robustesse ████
-Phase 5  Dashboard (option)   ████
+Phase 5  Dashboard minimal   ████
 Phase 6  Déploiement & prod   ████
 ```
 
@@ -26,7 +29,9 @@ Phase 6  Déploiement & prod   ████
 ### Phase 0 — Cadrage & spécifications ✅
 - [x] Rédiger le cahier des charges.
 - [x] Rédiger le plan de projet.
-- [ ] Valider les sources cibles et les champs à extraire avec le client.
+- [x] Valider l'approche : moteur générique/configurable, statique + dynamique, dashboard minimal.
+- [ ] Fournir la première source réelle (URL + champs) pour la recette Phase 2.
+- [ ] Choisir le service navigateur pour les sites JS (Browserless/ScrapingBee) + clé API.
 - [ ] Choisir le plan Vercel (impacte les limites serverless).
 
 **Livrable** : documents de spec validés.
@@ -73,7 +78,7 @@ Phase 6  Déploiement & prod   ████
 
 **Livrable** : collectes automatiques fiables et observables.
 
-### Phase 5 — Dashboard web (optionnel)
+### Phase 5 — Dashboard web (inclus)
 - [ ] Page liste des données + filtres.
 - [ ] Bouton « Lancer un scrape » + suivi des runs.
 - [ ] Boutons d'export CSV/JSON.

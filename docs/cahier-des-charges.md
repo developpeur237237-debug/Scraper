@@ -25,11 +25,20 @@ et utilisera **Supabase** (PostgreSQL managé) comme base de données et couche 
 - Automatiser les collectes récurrentes (planification / cron).
 - Garantir la fiabilité (gestion des erreurs, reprise, déduplication).
 
-### 1.3 Périmètre (à valider)
-- **Sources cibles** : à préciser (URL(s), type de site : statique / dynamique JS, API publique…).
+### 1.3 Périmètre
+
+**Décisions actées** (validées avec le client) :
+- **Sources** : moteur **générique et configurable** — aucune source figée en dur ;
+  chaque source est décrite par une configuration déclarative (voir §5, table `sources`).
+- **Type de sites** : **mixte statique + dynamique** → le moteur supporte à la fois
+  `fetch`+`cheerio` (HTML statique) et un rendu **navigateur headless** (sites JS).
+- **Interface** : **dashboard web minimal** en plus de l'API (Phase 5, désormais incluse).
+
+À préciser ultérieurement :
 - **Volume estimé** : nombre de pages / enregistrements par exécution.
 - **Fréquence** : à la demande + planifiée (ex. quotidienne).
 - **Utilisateurs** : usage interne / API pour tiers.
+- **Plan Vercel** (Hobby / Pro) — impacte les limites de durée d'exécution.
 
 ---
 
@@ -46,7 +55,7 @@ et utilisera **Supabase** (PostgreSQL managé) comme base de données et couche 
 | F7 | Planifier des scrapes récurrents (Vercel Cron) | Moyenne |
 | F8 | Gérer plusieurs sources / configurations de scraping | Moyenne |
 | F9 | Notifier en cas d'échec (log, e-mail/webhook optionnel) | Basse |
-| F10 | Interface web minimale (dashboard : lancer un scrape, voir/exporter les données) | Basse |
+| F10 | Interface web minimale (dashboard : lancer un scrape, voir/exporter les données) | Haute |
 
 ### 2.1 Détail des exports
 - **CSV** : séparateur `,`, encodage UTF-8 (BOM optionnel pour Excel), en-têtes de colonnes,
@@ -99,10 +108,11 @@ et utilisera **Supabase** (PostgreSQL managé) comme base de données et couche 
 
 ### 4.1 Stack technique
 - **Runtime / framework** : Next.js (App Router) en TypeScript, déployé sur Vercel.
-- **Scraping** :
+- **Scraping** (moteur générique, choix du mode par source via la config) :
   - Sites **statiques / HTML** : `fetch` + `cheerio` (léger, compatible serverless).
   - Sites **dynamiques (JS)** : service navigateur externe (Browserless / ScrapingBee)
     ou Playwright déporté (car Chromium headless dépasse souvent les limites Vercel).
+  - Le champ `config.mode` de la source (`static` | `dynamic`) sélectionne le moteur.
 - **Base de données** : Supabase (PostgreSQL) via `@supabase/supabase-js`.
 - **Planification** : Vercel Cron (`vercel.json`).
 - **Export CSV** : génération en flux (streaming) pour éviter les limites mémoire.
@@ -209,10 +219,13 @@ Auth Supabase selon besoin. Endpoints d'écriture systématiquement protégés.
 ---
 
 ## 10. Points à clarifier
-1. **Quelle(s) source(s)** doit-on scraper (URL, type de contenu) ?
-2. **Quelles données** précises extraire (champs) ?
-3. **Site statique ou dynamique** (rendu JavaScript) ?
-4. **Fréquence** de collecte souhaitée ?
-5. **Volume** attendu (centaines / milliers / millions d'items) ?
-6. **Dashboard web** nécessaire ou API seule ?
-7. **Plan Vercel** (Hobby / Pro) — impacte les limites de durée d'exécution.
+
+**Actés** : moteur générique/configurable · sites statiques **et** dynamiques ·
+dashboard web minimal inclus.
+
+**Restant à préciser** :
+1. **Première source réelle** à scraper (URL, champs) pour la recette de la Phase 2.
+2. **Fréquence** de collecte souhaitée ?
+3. **Volume** attendu (centaines / milliers / millions d'items) ?
+4. **Service navigateur** pour les sites JS : Browserless, ScrapingBee, autre ? (nécessite une clé API).
+5. **Plan Vercel** (Hobby / Pro) — impacte les limites de durée d'exécution.
